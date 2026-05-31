@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawHome Shelter - Cari Hewan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header { margin: 40px 0 20px 0; display: flex; justify-content: space-between; align-items: center; }
+        .page-header h2 { font-size: 1.6rem; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+        .syarat-badge-link { cursor: pointer; color: var(--primary-blue); font-size: 0.9rem; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; background: #eef5fc; padding: 6px 12px; border-radius: 20px; transition: 0.2s; }
+        .syarat-badge-link:hover { background: var(--light-pink); color: var(--primary-pink); }
+        
+        /* Modifikasi Grid agar proporsional: Maksimal 4 kolom ke samping */
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* Jika layar tablet / medium, otomatis jadi 2 atas 2 bawah */
+        @media (max-width: 1024px) {
+            .pet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Jika layar HP, berbaris 1 kolom */
+        @media (max-width: 600px) {
+            .pet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body style="background-color: var(--bg-light);">
+
+    <!-- NAVBAR SERAGAM -->
+    <header>
+        <div class="navbar container">
+            <div class="logo">
+                <i class="fa-solid fa-paw logo-icon"></i>
+                <div>
+                    <h1>PawHome</h1>
+                    <span>Shelter</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Beranda</a></li>
+                    <li><a href="cari.html" class="nav-link active">Cari Hewan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang Kami</a></li>
+                    <li><a href="helpcenter.html" class="nav-link">Pusat Bantuan</a></li>
+                    <li><a href="#" class="nav-link" onclick="bukaLokasiPopUp(event)"><i class="fa-solid fa-location-dot icon-pink"></i> Lokasi</a></li>
+                </ul>
+            </nav>
+            <a href="donasi.html" class="btn btn-donate">
+                <i class="fa-solid fa-heart"></i> Donasi
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN GRID KONTEN -->
+    <main class="container" style="min-height: 75vh; padding-bottom: 40px;">
+        
+        <div class="page-header">
+            <h2><i class="fa-solid fa-cat icon-blue"></i> Hewan Peliharaan Tersedia</h2>
+            <div class="syarat-badge-link" onclick="bukaPopUpSyarat()">
+                Syarat Adopsi <i class="fa-solid fa-circle-question"></i>
+            </div>
+        </div>
+        
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: -10px; margin-bottom: 20px;">Klik tombol detail pada kartu anabul untuk melihat karakteristik unik dan mengisi formulir adopsi.</p>
+
+        <!-- GRID UTAMA: SEKARANG ISI 8 ANABUL CANTIK -->
+        <div class="pet-grid">
+            
+            <!-- ANABUL 1 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?q=80&w=400&auto=format&fit=crop" alt="Milo" class="pet-card-img">
+                <div class="pet-card-info">
+                    <h3>Milo</h3>
+                    <div class="badge-wrapper">
+                        <span class="badge" style="background-color: var(--primary-pink);"><i class="fa-solid fa-mars"></i> Jantan</span>
+                        <span class="badge" style="background-color: var(--primary-blue);"><i class="fa-solid fa-calendar"></i> 5 Bulan</span>
+                    </div>
+                    <a href="detail.html?nama=Milo&gender=Jantan&umur=5%20Bulan&sifat=Milo%20adalah%20kucing%20yang%20sangat%20aktif%2C%20gemar%20bermain%20bola%20bulu%2C%20dan%20suka%20sekali%20mengikuti%20kita%20ke%20mana%20pun.&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1533738363-b7f9aef128ce%3Fq%3D80%26w%3D400" class="btn btn-donate" style="width:100%; justify-content:center; border-radius:8px; font-size:0.85rem;">
+                        <i class="fa-solid fa-circle-info"></i> Lihat Detail Sifat
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANABUL 2 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=400&auto=format&fit=crop" alt="Luna" class="pet-card-img">
+                <div class="pet-card-info">
+                    <h3>Luna</h3>
+                    <div class="badge-wrapper">
+                        <span class="badge" style="background-color: #e67e22;"><i class="fa-solid fa-venus"></i> Betina</span>
+                        <span class="badge" style="background-color: var(--primary-blue);"><i class="fa-solid fa-calendar"></i> 3 Bulan</span>
+                    </div>
+                    <a href="detail.html?nama=Luna&gender=Betina&umur=3%20Bulan&sifat=Luna%20sangat%20manja%2C%20senang%20tidur%20di%20pangkuan%2C%20dan%20sudah%20pintar%20menggunakan%20litter%20box%20sendiri.&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1514888286974-6c03e2ca1dba%3Fq%3D80%26w%3D400" class="btn btn-donate" style="width:100%; justify-content:center; border-radius:8px; font-size:0.85rem;">
+                        <i class="fa-solid fa-circle-info"></i> Lihat Detail Sifat
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANABUL 3 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?q=80&w=400&auto=format&fit=crop" alt="Oreo" class="pet-card-img">
+                <div class="pet-card-info">
+                    <h3>Oreo</h3>
+                    <div class="badge-wrapper">
+                        <span class="badge" style="background-color: var(--primary-pink);"><i class="fa-solid fa-mars"></i> Jantan</span>
+                        <span class="badge" style="background-color: var(--primary-blue);"><i class="fa-solid fa-calendar"></i> 1 Tahun</span>
+                    </div>
+                    <a href="detail.html?nama=Oreo&gender=Jantan&umur=1%20Tahun&sifat=Oreo%20cenderung%20kalem%2C%20penurut%2C%20dan%20memiliki%20suara%20meong%20yang%20sangat%20lembut.&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1573865526739-10659fec78a5%3Fq%3D80%26w%3D400" class="btn btn-donate" style="width:100%; justify-content:center; border-radius:8px; font-size:0.85rem;">
+                        <i class="fa-solid fa-circle-info"></i> Lihat Detail Sifat
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANABUL 4 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?q=80&w=400&auto=format&fit=crop" alt="Chiko" class="pet-card-img">
+                <div class="pet-card-info">
+                    <h3>Chiko</h3>
+                    <div class="badge-wrapper">
+                        <span class="badge" style="background-color: var(--primary-pink);"><i class="fa-solid fa-mars"></i> Jantan</span>
+                        <span class="badge" style="background-color: var(--primary-blue);"><i class="fa-solid fa-calendar"></i> 7 Bulan</span>
+                    </div>
+                    <a href="detail.html?nama=Chiko&gender=Jantan&umur=7%20Bulan&sifat=Chiko%20adalah%20kucing%20bicolor%20yang%20super%20kepo%20dan%20senang%20mengamati Burung%20dari%20balik%20jendela.&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1592194996308-7b43878e84a6%3Fq%3D80%26w%3D400" class="btn btn-donate" style="width:100%; justify-content:center; border-radius:8px; font-size:0.85rem;">
+                        <i class="fa-solid fa-circle-info"></i> Lihat Detail Sifat
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANABUL 5 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=400&auto=format&fit=crop" alt="Mochi" class="pet-card-img">
+                <div class="pet-card-info">
+                    <h3>Mochi</h3>
+                    <div class="badge-wrapper">
+                        <span class="badge" style="background-color: #e67e22;"><i class="fa-solid fa-venus"></i> Betina</span>
+                        <span class="badge" style="background-color: var(--primary-blue);"><i class="fa-solid fa-calendar"></i> 4 Bulan</span>
+                    </div>
+                    <a href="detail.html?nama=Mochi&gender=Betina&umur=4%20Bulan&sifat=Mochi%20memiliki%20bulu%20putih%20bersih%20yang%20halus. Ia%20suka%20sekali%20bermain%20kejar-kejaran%20dengan%20tali.&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1543466835-00a7907e9de1%3Fq%3D80%26w%3D400" class="btn btn-donate" style="width:100%; justify-content:center; border-radius:8px; font-size:0.85rem;">
+                        <i class="fa-solid fa-circle-info"></i> Lihat Detail Sifat
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANABUL 6 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1532202802379-df93d543bac3?q=80&w=400&auto=format&fit=crop" alt="Simba" class="pet-card-img">
+                <div class="pet-card-info">
+                    <h3>Simba</h3>
+                    <div class="badge-wrapper">
+                        <span class="badge" style="background-color: var(--primary-pink);"><i class="fa-solid fa-mars"></i> Jantan</span>
+                        <span class="badge" style="background-color: var(--primary-blue);"><i class="fa-solid fa-calendar"></i> 9 Bulan</span>
+                    </div>
+                    <a href="detail.html?nama=Simba&gender=Jantan&umur=9%20Bulan&sifat=Simba%20adalah%20kucing%20tabby%20oranye%20yang%20pemberani%2C%20ramah%20pada%20hewan%20lain%2C%20dan%20suka%20makan.&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1532202802379-df93d543bac3%3Fq%3D80%26w%3D400" class="btn btn-donate" style="width:100%; justify-content:center; border-radius:8px; font-size:0.85rem;">
+                        <i class="fa-solid fa-circle-info"></i> Lihat Detail Sifat
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANABUL 7 -->
+           <!-- ANABUL 7 (Lily - Link Gambar Sudah Diperbaiki) -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1548247416-ec66f4900b2e?q=80&w=400&auto=format&fit=crop" alt="Lily" class="pet-card-img">
+                <div class="pet-card-info">
+                    <h3>Lily</h3>
+                    <div class="badge-wrapper">
+                        <span class="badge" style="background-color: #e67e22;"><i class="fa-solid fa-venus"></i> Betina</span>
+                        <span class="badge" style="background-color: var(--primary-blue);"><i class="fa-solid fa-calendar"></i> 1.5 Tahun</span>
+                    </div>
+                    <a href="detail.html?nama=Lily&gender=Betina&umur=1.5%20Tahun&sifat=Lily%20adalah%20kucing%20calico%20tiga%20warna. Karakterisasinya%20sangat%20anggun%2C%20mandiri%2C%20namun%20selalu%20minta%20dielus%20saat%20malam.&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1548247416-ec66f4900b2e%3Fq%3D80%26w%3D400" class="btn btn-donate" style="width:100%; justify-content:center; border-radius:8px; font-size:0.85rem;">
+                        <i class="fa-solid fa-circle-info"></i> Lihat Detail Sifat
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANABUL 8 -->
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1561948955-570b270e7c36?q=80&w=400&auto=format&fit=crop" alt="Bella" class="pet-card-img">
+                <div class="pet-card-info">
+                    <h3>Bella</h3>
+                    <div class="badge-wrapper">
+                        <span class="badge" style="background-color: #e67e22;"><i class="fa-solid fa-venus"></i> Betina</span>
+                        <span class="badge" style="background-color: var(--primary-blue);"><i class="fa-solid fa-calendar"></i> 6 Bulan</span>
+                    </div>
+                    <a href="detail.html?nama=Bella&gender=Betina&umur=6%20Bulan&sifat=Bella%20mempunyai%20mata%20bulat%20yang%20indah. Ia%20gemar%20sekali%20mengajak%20bermain%20dan%20tidur%20di%20atas%20selimut%20hangat.&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1561948955-570b270e7c36%3Fq%3D80%26w%3D400" class="btn btn-donate" style="width:100%; justify-content:center; border-radius:8px; font-size:0.85rem;">
+                        <i class="fa-solid fa-circle-info"></i> Lihat Detail Sifat
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER MINIMALIS SERAGAM -->
+    <footer class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 PawHome Shelter. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL POP UP BOX SYARAT -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">Aturan Adopsi</h3>
+                <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                Konten...
+            </div>
+            <div class="modal-footer">
+                <button class="btn modal-ok-btn" onclick="closeModal()">Saya Paham</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const mOverlay = document.getElementById('customModal');
+        const mTitle = document.getElementById('modalTitle');
+        const mContent = document.getElementById('modalContent');
+
+        function bukaPopUpSyarat() {
+            mTitle.innerHTML = `<i class="fa-solid fa-file-shield" style="color:var(--primary-pink);"></i> Ringkasan Syarat Utama`;
+            mContent.innerHTML = `1. Calon adopter berusia minimal 21 tahun / sudah berpenghasilan.<br>2. Tidak untuk dikurung sepanjang hari atau dilepasliarkan tanpa pengawasan.<br>3. Seluruh keluarga rumah setuju.<br><br>Info selengkapnya silakan baca di menu <b>Pusat Bantuan</b>.`;
+            mOverlay.classList.add('active');
+        }
+
+        function closeModal() {
+            mOverlay.classList.remove('active');
+        }
+    </script>
+</body>
+</html>

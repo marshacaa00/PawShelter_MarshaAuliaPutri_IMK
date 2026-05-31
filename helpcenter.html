@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan & Hubungi Kami - PawHome</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .help-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .help-section { background: white; padding: 30px; border-radius: 15px; margin-bottom: 30px; border: 1px solid var(--border-color); box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .help-title { color: var(--primary-blue); margin-bottom: 25px; display: flex; align-items: center; gap: 10px; font-size: 1.3rem; border-bottom: 2px solid var(--light-pink); padding-bottom: 10px; }
+        
+        /* --- SYARAT ADOPSI LIST STYLE --- */
+        .step-list { list-style: none; padding: 0; }
+        .step-list li { margin-bottom: 15px; display: flex; gap: 12px; align-items: flex-start; font-size: 0.95rem; line-height: 1.5; }
+        .step-num { background: var(--primary-blue); color: white; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.8rem; font-weight: 600; flex-shrink: 0; margin-top: 2px; }
+        
+        /* --- FAQ ACCORDION STYLE --- */
+        .faq-item { background: var(--bg-light); padding: 15px; border-radius: 8px; margin-bottom: 15px; cursor: pointer; transition: 0.2s; }
+        .faq-item:hover { background: #f1f3f5; }
+        .faq-question { font-weight: 600; display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; color: var(--text-dark); }
+        .faq-answer { margin-top: 10px; color: var(--text-muted); font-size: 0.9rem; display: none; line-height: 1.6; border-top: 1px solid #e5e5e5; padding-top: 10px; }
+        
+        /* --- HUBUNGI KAMI GRID POP-UP --- */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .contact-card { background: var(--bg-light); padding: 20px; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); cursor: pointer; transition: all 0.3s ease; }
+        .contact-card:hover { transform: translateY(-5px); background: #ffffff; border-color: var(--primary-pink); box-shadow: 0 8px 15px rgba(255,142,158,0.15); }
+        .contact-card i { font-size: 2.2rem; margin-bottom: 12px; display: inline-block; }
+        .contact-card.wa i { color: #25D366; }
+        .contact-card.ig i { color: #E1306C; }
+        .contact-card.email i { color: var(--primary-blue); }
+        .contact-card h4 { font-size: 1rem; margin-bottom: 5px; color: var(--text-dark); }
+        .contact-card p { font-size: 0.85rem; color: var(--text-muted); }
+    </style>
+</head>
+<body style="background-color: var(--bg-light);">
+
+    <!-- NAVBAR SERAGAM -->
+    <header>
+        <div class="navbar container">
+            <div class="logo">
+                <i class="fa-solid fa-paw logo-icon"></i>
+                <div>
+                    <h1>PawHome</h1>
+                    <span>Shelter</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Beranda</a></li>
+                    <li><a href="cari.html" class="nav-link">Cari Hewan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang Kami</a></li>
+                    <li><a href="helpcenter.html" class="nav-link active">Pusat Bantuan</a></li>
+                    <li><a href="#" class="nav-link" onclick="bukaLokasiPopUp(event)"><i class="fa-solid fa-location-dot icon-pink"></i> Lokasi</a></li>
+                </ul>
+            </nav>
+            <a href="donasi.html" class="btn btn-donate">
+                <i class="fa-solid fa-heart"></i> Donasi
+            </a>
+        </div>
+    </header>
+
+    <div class="help-container">
+        <div style="text-align: center; margin: 30px 0 40px 0;">
+            <i class="fa-solid fa-circle-question" style="font-size: 3.5rem; color: var(--primary-blue);"></i>
+            <h1 style="color: var(--text-dark); margin-top: 10px;">Pusat Bantuan PawHome</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Temukan panduan adopsi resmi dan hubungi customer service kami.</p>
+        </div>
+
+        <div class="help-section" id="syarat">
+            <h2 class="help-title"><i class="fa-solid fa-file-shield icon-pink"></i> Syarat & Prosedur Adopsi Resmi</h2>
+            <ul class="step-list">
+                <li><span class="step-num">1</span> <div><b>Pilih Calon Peliharaan:</b> Cari dan tentukan kucing yang ingin Anda adopsi di halaman utama web PawHome.</div></li>
+                <li><span class="step-num">2</span> <div><b>Kriteria Umur & Finansial:</b> Pengadopsi wajib berusia minimal 21 tahun atau sudah mandiri secara finansial untuk biaya pakan dan medis.</div></li>
+                <li><span class="step-num">3</span> <div><b>Persetujuan Keluarga:</b> Seluruh anggota keluarga yang tinggal satu rumah wajib menyetujui kehadiran hewan baru agar tidak telantar lagi.</div></li>
+                <li><span class="step-num">4</span> <div><b>Komitmen Perawatan:</b> Bersedia memberikan vaksinasi rutin, pakan berkualitas, dan tidak merantai/mengurung hewan sepanjang hari.</div></li>
+            </ul>
+        </div>
+
+        <div class="help-section" id="faq">
+            <h2 class="help-title"><i class="fa-solid fa-comments icon-blue"></i> FAQ (Pertanyaan Umum)</h2>
+            
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Apakah proses adopsi di PawHome dipungut biaya? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Tidak ada biaya adopsi sama sekali (100% GRATIS). Fokus utama kami adalah memastikan hewan mendapatkan rumah baru yang penuh kasih sayang.</div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Apakah saya bisa memesan (booking) kucing terlebih dahulu? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Kami menerapkan sistem wawancara kelayakan. Siapa pun yang paling siap berkomitmen secara fasilitas dan finansial, dialah yang berhak membawa pulang anabul terlebih dahulu demi kesejahteraan hewan.</div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Apakah semua kucing di sini sudah divaksin dan sehat? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Ya, seluruh kucing yang terdaftar di shelter sudah melewati masa karantina medis, mendapatkan vitamin, obat cacing, dan penanganan dokter hewan berlisensi sebelum siap diadopsi.</div>
+            </div>
+        </div>
+
+        <div class="help-section" id="hubungi">
+            <h2 class="help-title"><i class="fa-solid fa-headset icon-pink"></i> Hubungi Customer Care Kami</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">Klik kartu di bawah ini untuk memicu respon layanan administrasi:</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card wa" onclick="bukaPopUpHubungi('WhatsApp Support', 'Menghubungkan ke WhatsApp CS...<br><br><b>No. Telp:</b> 0812-3456-7890<br><i>Layanan aktif setiap hari (09.00 - 17.00 WIB). Tim kami akan segera merespon chat Anda!</i>')">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h4>WhatsApp Chat</h4>
+                    <p>Klik untuk Hubungi</p>
+                </div>
+                <div class="contact-card ig" onclick="bukaPopUpHubungi('Instagram Resmi', 'Membuka profil Instagram resmi...<br><br><b>Username:</b> @pawhome_shelter<br><i>Jangan lupa follow untuk mendapatkan update info harian kucing lucu yang baru diselamatkan!</i>')">
+                    <i class="fa-brands fa-instagram"></i>
+                    <h4>Instagram</h4>
+                    <p>Klik untuk Intip</p>
+                </div>
+                <div class="contact-card email" onclick="bukaPopUpHubungi('Email Administrasi', 'Membuka formulir email baru...<br><br><b>Alamat Email:</b> support@pawhome.com<br><i>Gunakan layanan email untuk keperluan kerja sama, donasi instansi, atau penawaran medis.</i>')">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h4>Email Resmi</h4>
+                    <p>Klik untuk Kirim</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER MINIMALIS SERAGAM -->
+    <footer class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 PawHome Shelter. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL POP UP BOX -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">Judul</h3>
+                <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                Konten...
+            </div>
+            <div class="modal-footer">
+                <button class="btn modal-ok-btn" onclick="closeModal()">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script external bawaan untuk fungsi global (seperti pop-up lokasi navbar) -->
+    <script src="script.js"></script>
+    <script>
+        function toggleFaq(element) {
+            const answer = element.querySelector('.faq-answer');
+            const icon = element.querySelector('.faq-question i');
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+                icon.style.transform = "rotate(0deg)";
+                icon.style.color = "inherit";
+            } else {
+                answer.style.display = "block";
+                icon.style.transform = "rotate(180deg)";
+                icon.style.color = "var(--primary-pink)";
+            }
+        }
+
+        const mOverlay = document.getElementById('customModal');
+        const mTitle = document.getElementById('modalTitle');
+        const mContent = document.getElementById('modalContent');
+
+        function bukaPopUpHubungi(title, text) {
+            mTitle.innerHTML = `<i class="fa-solid fa-circle-info" style="color:var(--primary-blue);"></i> ${title}`;
+            mContent.innerHTML = `<div style="text-align:center; padding: 10px 0;">${text}</div>`;
+            mOverlay.classList.add('active');
+        }
+
+        function closeModal() {
+            mOverlay.classList.remove('active');
+        }
+    </script>
+</body>
+</html>

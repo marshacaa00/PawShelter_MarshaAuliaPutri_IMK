@@ -1,0 +1,520 @@
+/* ==========================================================================
+   1. VARIABLES & RESET STYLE
+   ========================================================================== */
+:root {
+    --primary-blue: #4A90E2;
+    --primary-pink: #FF8E9E;
+    --light-pink: #FFE3E7;
+    --bg-light: #F8FAFC;
+    --text-dark: #2C3E50;
+    --text-muted: #7F8C8D;
+    --border-color: #E2E8F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   2. GLOBAL NAVIGATION BAR (NAVBAR)
+   ========================================================================== */
+header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    color: var(--primary-pink);
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+    color: var(--primary-blue);
+    line-height: 1;
+}
+
+.logo span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-link {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    transition: color 0.3s ease;
+    padding: 5px 0;
+}
+
+.nav-link:hover, 
+.nav-link.active {
+    color: var(--primary-pink);
+}
+
+/* ==========================================================================
+   3. BUTTONS & UTILITIES
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-donate {
+    background-color: var(--primary-pink);
+    color: #ffffff;
+}
+
+.btn-donate:hover {
+    background-color: #ff7587;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 142, 158, 0.3);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-blue);
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+}
+
+.back-link:hover {
+    transform: translateX(-3px);
+}
+
+.icon-pink { color: var(--primary-pink); }
+.icon-blue { color: var(--primary-blue); }
+
+/* ==========================================================================
+   4. CARDS & HERO COMPONENTS (INDEX & CARI HEWAN)
+   ========================================================================== */
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.pet-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.pet-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.pet-card-info {
+    padding: 20px;
+}
+
+.pet-card-info h3 {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.badge-wrapper {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ==========================================================================
+   KOREKSI LAYOUT HALAMAN CARI HEWAN
+   ========================================================================= */
+
+/* Wadah utama grid hewan di cari.html */
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    padding-bottom: 50px;
+}
+
+/* Kartu Hewan Individu */
+.pet-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Pembatasan Ukuran Gambar Hewan Agar Tidak Kebesaran */
+.pet-card-img {
+    width: 100%;
+    height: 220px; /* Tinggi gambar ideal & seragam */
+    object-fit: cover; /* Memotong gambar secara proporsional tanpa penyet */
+    display: block;
+}
+
+/* Bagian Informasi/Teks di Samping/Bawah Gambar */
+.pet-card-info {
+    padding: 20px;
+}
+
+.pet-card-info h3 {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+/* Wrapper untuk badge gender dan umur */
+.badge-wrapper {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: #ffffff;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ==========================================================================
+   5. DETAIL PAGE WRAPPER
+   ========================================================================== */
+.detail-page-wrapper {
+    padding: 40px 0;
+}
+
+.detail-content-box {
+    display: flex;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.detail-image-side {
+    flex: 1;
+    max-width: 50%;
+}
+
+.detail-pet-image {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+}
+
+.detail-info-side {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detail-badges {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.detail-info-side h3 {
+    margin-top: 15px;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   6. CUSTOM MODAL BOX SYSTEM (POP-UP)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-box {
+    transform: translateY(0);
+}
+
+.modal-header {
+    background-color: #f8fafc;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h3 {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.modal-body {
+    padding: 25px 20px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border-color);
+    background-color: #f8fafc;
+}
+
+.modal-ok-btn {
+    background-color: var(--primary-blue);
+    color: white;
+    border-radius: 6px;
+    padding: 8px 20px;
+}
+
+.modal-ok-btn:hover {
+    background-color: #357ABD;
+}
+
+/* ==========================================================================
+   7. UNIFORM MINIMALIST FOOTER
+   ========================================================================== */
+.footer-bottom {
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+    padding: 20px 0;
+    margin-top: 60px;
+}
+
+.bottom-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-socials a {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+.footer-socials a:hover {
+    color: var(--primary-pink);
+}
+
+/* ==========================================================================
+   8. RESPONSIVE MEDIA QUERIES (MOBILE OPTIMIZATION)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .detail-content-box {
+        flex-direction: column;
+    }
+    
+    .detail-image-side {
+        max-width: 100%;
+    }
+    
+    .detail-info-side {
+        padding: 20px;
+    }
+    
+    .bottom-flex {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   PERBAIKAN FIX: GAMBAR DI HALAMAN DETAIL (Disesuaikan dengan HTML kamu)
+   ========================================================================= */
+
+/* Mengatur box utama detail agar teks tidak ikut melar ke bawah */
+.detail-content-box {
+    display: flex;
+    align-items: stretch; /* Membuat tinggi box kiri dan kanan sama rata */
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+/* Mengunci lebar area gambar maksimal 40% - 45% agar teks di kanan lebih luas */
+.detail-image-side {
+    flex: 1;
+    max-width: 420px; /* Batas lebar maksimal gambar biar proporsional */
+    display: flex;
+}
+
+/* Memaksa gambar mengikuti tinggi teks sebelah secara otomatis tanpa gepeng */
+.detail-pet-image {
+    width: 100%;
+    height: 100%;
+    min-height: 450px; /* Tinggi minimal agar pas dengan daftar teks syarat adopsi */
+    max-height: 520px; /* Batas tinggi maksimal biar tidak tumpah kebawah */
+    object-fit: cover; /* Potong gambar secara manis dan proporsional */
+}
+
+/* Memperbaiki jarak teks di sebelah kanan */
+.detail-info-side {
+    flex: 1;
+    padding: 35px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Teks rata dari atas, bukan di tengah-tengah */
+}
+
+/* Optimasi saat dibuka di HP (Layar Kecil) */
+@media (max-width: 768px) {
+    .detail-content-box {
+        flex-direction: column;
+    }
+    .detail-image-side {
+        max-width: 100%;
+    }
+    .detail-pet-image {
+        min-height: 300px;
+        height: 320px;
+    }
+    .detail-info-side {
+        padding: 25px 20px;
+    }
+}

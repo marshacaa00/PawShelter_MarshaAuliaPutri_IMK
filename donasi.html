@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donasi - PawHome Shelter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-container { max-width: 600px; margin: 40px auto; padding: 30px; background: #fff; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-color); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-dark); }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; font-family: inherit; }
+        .form-group input:focus { border-color: var(--primary-blue); }
+        .btn-submit { background-color: var(--primary-pink); color: #fff; width: 100%; padding: 12px; border-radius: 8px; font-size: 1rem; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; display: block; text-align: center; }
+        .btn-submit:hover { background-color: #ff7587; }
+    </style>
+</head>
+<body style="background-color: var(--bg-light);">
+
+    <!-- NAVBAR SERAGAM -->
+    <header>
+        <div class="navbar container">
+            <div class="logo">
+                <i class="fa-solid fa-paw logo-icon"></i>
+                <div>
+                    <h1>PawHome</h1>
+                    <span>Shelter</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Beranda</a></li>
+                    <li><a href="cari.html" class="nav-link">Cari Hewan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang Kami</a></li>
+                    <li><a href="helpcenter.html" class="nav-link">Pusat Bantuan</a></li>
+                    <li><a href="#" class="nav-link" onclick="bukaLokasiPopUp(event)"><i class="fa-solid fa-location-dot icon-pink"></i> Lokasi</a></li>
+                </ul>
+            </nav>
+            <a href="donasi.html" class="btn btn-donate">
+                <i class="fa-solid fa-heart"></i> Donasi
+            </a>
+        </div>
+    </header>
+
+    <div class="form-container">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <i class="fa-solid fa-heart" style="font-size: 3rem; color: var(--primary-pink);"></i>
+            <h2 style="margin-top: 10px; color: var(--primary-blue);">Formulir Donasi Peduli Hewan</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Dukungan Anda sangat berarti untuk biaya makanan & medis mereka.</p>
+        </div>
+
+        <form id="formDonasi" onsubmit="tampilkanSuksesDonasi(event)">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" required placeholder="Masukkan nama Anda...">
+            </div>
+            <div class="form-group">
+                <label>Nomor WhatsApp</label>
+                <input type="tel" required placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>Nominal Donasi (Rp)</label>
+                <input type="number" required placeholder="Contoh: 50000">
+            </div>
+            <div class="form-group">
+                <label>Metode Pembayaran</label>
+                <select required>
+                    <option value="">-- Pilih Metode Transfer --</option>
+                    <option value="bca">Bank BCA</option>
+                    <option value="mandiri">Bank Mandiri</option>
+                    <option value="gopay">GoPay / OVO / Dana</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Kirim Konfirmasi Donasi</button>
+        </form>
+    </div>
+
+    <!-- FOOTER MINIMALIS SERAGAM -->
+    <footer class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 PawHome Shelter. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL BOX DONASI -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">Judul</h3>
+                <button class="modal-close-btn" onclick="tutupDanPindah()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalContent">Konten...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn modal-ok-btn" onclick="tutupDanPindah()">Oke</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const donasiOverlay = document.getElementById('customModal');
+        const donasiTitle = document.getElementById('modalTitle');
+        const donasiContent = document.getElementById('modalContent');
+
+        function tampilkanSuksesDonasi(e) {
+            e.preventDefault();
+            donasiTitle.innerHTML = "Terima Kasih Banyak! ❤️";
+            donasiContent.innerHTML = "Formulir konfirmasi donasi Anda berhasil dikirim. Tim PawHome Shelter akan segera memvalidasi dan menghubungi Anda melalui WhatsApp.";
+            donasiOverlay.classList.add('active');
+        }
+
+        function tutupDanPindah() {
+            donasiOverlay.classList.remove('active');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

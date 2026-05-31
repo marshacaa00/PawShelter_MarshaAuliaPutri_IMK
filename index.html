@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawHome Shelter - Beranda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tambahan style khusus komponen beranda agar makin presisi */
+        .hero-section { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 60px 0; }
+        .hero-text { flex: 1; }
+        .hero-text h2 { font-size: 2.2rem; color: var(--text-dark); line-height: 1.3; margin-bottom: 15px; }
+        .hero-text p { color: var(--text-muted); margin-bottom: 25px; font-size: 1rem; }
+        .hero-image-wrapper { flex: 1; max-width: 500px; }
+        .hero-image-wrapper img { width: 100%; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); object-fit: cover; height: 35px; min-height: 350px; }
+        .hero-buttons { display: flex; gap: 15px; align-items: center; }
+        
+        .btn-outline { background: transparent; border: 2px solid var(--border-color); color: var(--text-dark); }
+        .btn-outline:hover { border-color: var(--primary-blue); color: var(--primary-blue); transform: translateY(-2px); }
+
+        /* Style Grid Statistik Angka */
+        .stats-section { background: #ffffff; border: 1px solid var(--border-color); padding: 30px; border-radius: 20px; margin: 20px 0 60px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+        .stat-item { padding: 10px; }
+        .stat-item h3 { font-size: 2.5rem; color: var(--primary-pink); margin-bottom: 5px; font-weight: 700; }
+        .stat-item p { color: var(--text-dark); font-weight: 500; font-size: 0.95rem; }
+
+        /* Kenapa harus mengadopsi section */
+        .features-section { text-align: center; padding: 40px 0 60px 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; text-align: left; }
+        .feature-card { background: #fff; padding: 30px; border-radius: 15px; border: 1px solid var(--border-color); }
+        .feature-card h4 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; color: var(--primary-blue); margin-bottom: 12px; }
+        .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR SERAGAM -->
+    <header>
+        <div class="navbar container">
+            <div class="logo">
+                <i class="fa-solid fa-paw logo-icon"></i>
+                <div>
+                    <h1>PawHome</h1>
+                    <span>Shelter</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link active">Beranda</a></li>
+                    <li><a href="cari.html" class="nav-link">Cari Hewan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang Kami</a></li>
+                    <li><a href="helpcenter.html" class="nav-link">Pusat Bantuan</a></li>
+                    <li><a href="#" class="nav-link" onclick="bukaLokasiPopUp(event)"><i class="fa-solid fa-location-dot icon-pink"></i> Lokasi</a></li>
+                </ul>
+            </nav>
+            <a href="donasi.html" class="btn btn-donate">
+                <i class="fa-solid fa-heart"></i> Donasi
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Teks berdampingan gambar rapi) -->
+    <main class="container">
+        <section class="hero-section">
+            <div class="hero-text">
+                <h2>Beri Mereka Kesempatan Kedua untuk Bahagia 🐱</h2>
+                <p>Setiap anabul di shelter kami memiliki cerita perjuangan. Mereka menunggu kehadiran Anda untuk mengukir cerita baru yang penuh kasih sayang. Bantu mereka mendapatkan rumah yang layak.</p>
+                <div class="hero-buttons">
+                    <a href="cari.html" class="btn btn-donate"><i class="fa-solid fa-magnifying-glass"></i> Mulai Adopsi Sekarang</a>
+                    <button class="btn btn-outline" onclick="bukaPopUpFisik()"><i class="fa-solid fa-building"></i> Cek Fisik Shelter</button>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=600&auto=format&fit=crop" alt="Kucing Kacamata">
+            </div>
+        </section>
+
+        <!-- STATISTIK SECTION (Horizontal Grid) -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>45</h3>
+                    <p>Anabul Berhasil Diadopsi</p>
+                </div>
+                <div class="stat-item" style="border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color);">
+                    <h3>12</h3>
+                    <p>Kucing Siap Adopsi Saat Ini</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5+</h3>
+                    <p>Relawan Medis Aktif</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FITUR KEUNGGULAN SECTION -->
+        <section class="features-section">
+            <h2 style="color: var(--text-dark); font-size: 1.8rem;"><i class="fa-solid fa-star icon-pink"></i> Mengapa Harus Mengadopsi?</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 5px;">Adopsi bukan sekadar memelihara, tapi menyelamatkan sebuah nyawa.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4><i class="fa-solid fa-heart"></i> Menyelamatkan Nyawa</h4>
+                    <p>Mengadopsi berarti memberikan rumah bagi kucing terlantar dan memberikan ruang di shelter untuk menyelamatkan hewan jalanan lainnya.</p>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fa-solid fa-shield-halved"></i> Hewan Terjamin Sehat</h4>
+                    <p>Semua kucing di PawHome telah divaksinasi, diberi obat cacing, dan melalui pemeriksaan kesehatan ketat oleh tim medis kami.</p>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fa-solid fa-face-smile"></i> Membawa Kebahagiaan</h4>
+                    <p>Studi membuktikan memelihara hewan dapat menurunkan tingkat stres, mengatasi kesepian, dan melatih rasa empati seluruh anggota keluarga.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER MINIMALIS SERAGAM -->
+    <footer class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 PawHome Shelter. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL POP UP BOX -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">Info Shelter</h3>
+                <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                Konten...
+            </div>
+            <div class="modal-footer">
+                <button class="btn modal-ok-btn" onclick="closeModal()">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const mOverlay = document.getElementById('customModal');
+        const mTitle = document.getElementById('modalTitle');
+        const mContent = document.getElementById('modalContent');
+
+        function bukaPopUpFisik() {
+            mTitle.innerHTML = `<i class="fa-solid fa-building" style="color:var(--primary-blue);"></i> Kondisi Fisik Shelter`;
+            mContent.innerHTML = `Shelter PawHome saat ini menampung total 12 kucing di area semi-outdoor steril yang dibersihkan 2x sehari. Fasilitas mencakup ruang karantina khusus, taman bermain anabul, dan klinik obat mini resmi.`;
+            mOverlay.classList.add('active');
+        }
+
+        function closeModal() {
+            mOverlay.classList.remove('active');
+        }
+    </script>
+</body>
+</html>

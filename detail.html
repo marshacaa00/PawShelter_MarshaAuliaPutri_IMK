@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Hewan - PawHome</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR SERAGAM -->
+    <header>
+        <div class="navbar container">
+            <div class="logo">
+                <i class="fa-solid fa-paw logo-icon"></i>
+                <div>
+                    <h1>PawHome</h1>
+                    <span>Shelter</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Beranda</a></li>
+                    <li><a href="cari.html" class="nav-link">Cari Hewan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang Kami</a></li>
+                    <li><a href="helpcenter.html" class="nav-link">Pusat Bantuan</a></li>
+                    <li><a href="#" class="nav-link" onclick="bukaLokasiPopUp(event)"><i class="fa-solid fa-location-dot icon-pink"></i> Lokasi</a></li>
+                </ul>
+            </nav>
+            <a href="donasi.html" class="btn btn-donate">
+                <i class="fa-solid fa-heart"></i> Donasi
+            </a>
+        </div>
+    </header>
+
+    <div class="detail-page-wrapper" style="padding-top: 40px; min-height: 70vh;">
+        <div class="container">
+            
+            <div class="detail-content-box" style="margin-top: 20px;">
+                <div class="detail-image-side">
+                    <img id="petImg" src="" alt="Foto Kucing" class="detail-pet-image">
+                </div>
+                
+                <div class="detail-info-side">
+                    <h1 id="petName" style="color: var(--primary-blue);">Nama Kucing</h1>
+                    <div class="detail-badges">
+                        <span class="badge" id="petGender" style="background-color: var(--primary-pink);">-</span>
+                        <span class="badge" id="petAge" style="background-color: var(--primary-blue);">-</span>
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;">
+                    
+                    <h3>Karakter & Sifat:</h3>
+                    <p id="petSifat" style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;">Loading deskripsi...</p>
+                    
+                    <div style="background-color: #fff5f6; border: 1px dashed var(--primary-pink); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                        <h4 style="color: #d95366; margin-bottom: 5px;"><i class="fa-solid fa-shield-cat"></i> Syarat & Ketentuan Sebelum Adopsi:</h4>
+                        <ul style="font-size: 0.85rem; padding-left: 20px; color: #555; line-height: 1.5;">
+                            <li>Berkomitmen menyayangi dan tidak menelantarkan hewan.</li>
+                            <li>Wajib memberikan laporan kondisi hewan berkala via WA selama 3 bulan pertama.</li>
+                            <li>Sanggup membawa ke klinik jika hewan mengalami sakit di kemudian hari.</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-donate" style="width: 100%; padding: 12px; margin-top: 20px;" onclick="ajukanAdopsiKustom()">
+                        <i class="fa-solid fa-paper-plane"></i> Setuju & Ajukan Adopsi Sekarang
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER MINIMALIS SERAGAM -->
+    <footer class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 PawHome Shelter. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL BOX DETAIL -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">Judul</h3>
+                <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalContent">Konten...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn modal-ok-btn" onclick="closeModal()">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const namaHewan = params.get('nama') || 'Kucing';
+        
+        document.getElementById('petName').innerText = namaHewan;
+        document.getElementById('petGender').innerHTML = '<i class="fa-solid fa-venus-mars"></i> ' + (params.get('gender') || 'Jantan');
+        document.getElementById('petAge').innerHTML = '<i class="fa-solid fa-hourglass-half"></i> ' + (params.get('umur') || '4 Bulan');
+        document.getElementById('petSifat').innerText = params.get('sifat') || 'Kucing menggemaskan yang sangat jinak, ramah terhadap manusia, dan siap dipelihara.';
+        
+        const imgUrl = params.get('img');
+        if(imgUrl) {
+            document.getElementById('petImg').src = decodeURIComponent(imgUrl);
+        } else {
+            document.getElementById('petImg').src = "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=600&auto=format&fit=crop";
+        }
+
+        const detailOverlay = document.getElementById('customModal');
+        const detailTitle = document.getElementById('modalTitle');
+        const detailContent = document.getElementById('modalContent');
+
+        function ajukanAdopsiKustom() {
+            detailTitle.innerHTML = "<i class='fa-solid fa-circle-check' style='color:#4FA095;'></i> Pengajuan Berhasil!";
+            detailContent.innerHTML = `Terima kasih telah menyetujui syarat kami! Permohonan adopsi untuk si <b>${namaHewan}</b> telah masuk ke database. Tim administrasi kami akan segera menghubungi Anda untuk tahap verifikasi video call singkat.`;
+            detailOverlay.classList.add('active');
+        }
+
+        function closeModal() {
+            detailOverlay.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
